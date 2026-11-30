@@ -6,12 +6,21 @@
 
 Live: https://singwillychen.github.io/ai-portfolio/
 
+## 修改網站內容（後台）
+
+- 後台：<https://app.pagescms.org/github/singwillychen/ai-portfolio/main>（網站網址加 `#edit` 也會直接跳過去：<https://singwillychen.github.io/ai-portfolio/#edit>）
+- 「作品」：新增、刪除、排序作品，改名稱、說明、截圖、連結、設計目的
+- 「網站文字」：每個區塊與按鈕的中英文字、AI 夥伴、分類與狀態名稱、聯絡方式
+- 按 Save 後約 1～2 分鐘網站更新；每次儲存都是一個 commit，可在 GitHub 歷史還原
+- 第一次使用：用 GitHub 登入 Pages CMS，安裝 GitHub App 時只勾選 `ai-portfolio`
+
 ## 檔案
 
-- `index.html`：頁面與樣式（深色琥珀配色）、技能統計、分類篩選、快速檢視。
-- `works.js`：作品資料。新增或修改作品只改這裡；`links` 的 `type` 可用 `demo`、`repo`、`video`（YouTube 會自動顯示縮圖並可在快速檢視裡播放），只放公開網址。
-- 「設計目的」按鈕：預設顯示「想解決的問題、我的初衷、希望達成」（取自 `pain_point`、`my_note`、`highlight`）；在 `works.js` 為作品加上 `purpose`／`purpose_en` 即可改成專屬說明。
-- `assets/shots/`：每件作品的首頁截圖。在 `works.js` 用 `shot` 指定檔案、`shot_kind` 標示 `real`（實際畫面）或 `illustration`（示意畫面）；有 YouTube 影片的作品會自動用影片縮圖。
+- `index.html`：版面、樣式與互動（不含任何文字內容）。
+- `content/site.json`：網站上所有中英文文字、AI 夥伴、分類與狀態名稱、聯絡方式。
+- `content/works.json`：作品資料；`links` 的 `type` 可用 `demo`、`repo`、`video`（YouTube 會自動顯示縮圖），只放公開網址。
+- `assets/shots/`：作品首頁截圖；`shot_kind` 標示 `real`（實際畫面）或 `illustration`（示意畫面）。
+- `.pages.yml`：Pages CMS 後台的欄位設定。
 
 ## 瀏覽方式
 
