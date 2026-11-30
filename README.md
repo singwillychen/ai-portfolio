@@ -10,6 +10,7 @@ Live: https://singwillychen.github.io/ai-portfolio/
 
 - `index.html`：頁面與樣式（深色琥珀配色）、技能統計、分類篩選、快速檢視。
 - `works.js`：作品資料。新增或修改作品只改這裡；`links` 的 `type` 可用 `demo`、`repo`、`video`（YouTube 會自動顯示縮圖並可在快速檢視裡播放），只放公開網址。
+- 「設計目的」按鈕：預設顯示「想解決的問題、我的初衷、希望達成」（取自 `pain_point`、`my_note`、`highlight`）；在 `works.js` 為作品加上 `purpose`／`purpose_en` 即可改成專屬說明。
 - `assets/shots/`：每件作品的首頁截圖。在 `works.js` 用 `shot` 指定檔案、`shot_kind` 標示 `real`（實際畫面）或 `illustration`（示意畫面）；有 YouTube 影片的作品會自動用影片縮圖。
 
 ## 瀏覽方式

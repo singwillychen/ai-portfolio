@@ -201,6 +201,24 @@ h3{margin:0;font-size:21px;line-height:1.35;font-weight:700}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(5,7,10,.7);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.show{opacity:1;pointer-events:auto}
 
+/* design purpose dialog */
+.purpose-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,color .2s}
+.purpose-btn:hover,.purpose-btn:focus-visible{border-color:var(--accent);color:var(--accent)}
+.pd{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,10,.72);opacity:0;pointer-events:none;transition:opacity .2s}
+.pd.show{opacity:1;pointer-events:auto}
+.pd-box{width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--accent);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);transform:translateY(10px) scale(.98);transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+.pd.show .pd-box{transform:none}
+.pd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.pd-head h3{font-size:20px}
+.pd-head .mono{display:block;margin-bottom:6px}
+.pd-head button{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pd-head button:hover{border-color:var(--accent);color:var(--accent)}
+.pd-body{padding:18px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.pd-item{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.pd-item .n{width:36px;height:36px;border-radius:10px;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700}
+.pd-item h4{margin:2px 0 4px;font-size:14px;color:var(--accent)}
+.pd-item p{margin:0;font-size:15px;line-height:1.75;color:var(--text-2)}
+
 /* lightbox (enlarged screenshot) */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(5,7,10,.94);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .2s}
 .lb.show{opacity:1;pointer-events:auto}
@@ -380,6 +398,15 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   <div class="qv-foot"><span id="qvNote"></span><div class="qv-links" id="qvLinks"></div></div>
 </div>
 
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
+  <div class="pd-box">
+    <div class="pd-head"><div><span class="mono" data-i18n="purpose"></span><h3 id="pdTitle"></h3></div>
+      <button type="button" id="pdClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+    <div class="pd-body" id="pdBody"></div>
+  </div>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
   <div class="lb-bar">
     <div class="lb-cap"><b id="lbTitle"></b><span id="lbKind"></span></div>
@@ -414,7 +441,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       worksTitle: '作品', filterLabel: '依分類篩選',
       count: function (n, s) { return '共 ' + n + ' 件作品 · 目前顯示 ' + s + ' 件'; },
       all: '全部', demo: '線上試用', repo: '原始碼', video: '觀看影片',
-      peek: '快速檢視', expand: '展開', shrink: '縮小', close: '關閉', zoomIn: '放大截圖', prev: '上一張', next: '下一張',
+      peek: '快速檢視', purpose: '設計目的', pWhy: '想解決的問題', pIntent: '我的初衷', pGoal: '希望達成', expand: '展開', shrink: '縮小', close: '關閉', zoomIn: '放大截圖', prev: '上一張', next: '下一張',
       real: '實際畫面', illustration: '示意畫面', vid: '範例影片', info: '作品重點',
       noteReal: '實際畫面截圖 · 點圖可放大', noteIll: '介面示意，非實際截圖 · 點圖可放大', noteVid: '展開即可播放',
       lbFoot: '← → 切換作品 · Esc 關閉',
@@ -451,7 +478,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       worksTitle: 'Projects', filterLabel: 'Filter by category',
       count: function (n, s) { return n + ' projects · showing ' + s; },
       all: 'All', demo: 'Live demo', repo: 'Source', video: 'Watch video',
-      peek: 'Quick view', expand: 'Expand', shrink: 'Shrink', close: 'Close', zoomIn: 'Enlarge screenshot', prev: 'Previous', next: 'Next',
+      peek: 'Quick view', purpose: 'Design purpose', pWhy: 'The problem', pIntent: 'Why I built it', pGoal: 'What it aims for', expand: 'Expand', shrink: 'Shrink', close: 'Close', zoomIn: 'Enlarge screenshot', prev: 'Previous', next: 'Next',
       real: 'Live screenshot', illustration: 'Illustration', vid: 'Sample video', info: 'Highlights',
       noteReal: 'Real screenshot · click to enlarge', noteIll: 'Interface illustration, not a real screenshot · click to enlarge', noteVid: 'Expand to play',
       lbFoot: '← → switch projects · Esc to close',
@@ -519,6 +546,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B33D" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     playSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     zoom: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
+    target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
     eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
     caret: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
   };
@@ -657,9 +685,12 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
           '<h3>' + esc(f(w, 'name')) + '</h3><p class="desc">' + esc(f(w, 'summary')) + '</p>' +
           (f(w, 'highlight') ? '<p class="hl">' + esc(f(w, 'highlight')) + '</p>' : '') +
           '<div class="actions">' + w.links.map(linkHtml).join('') +
+            '<button type="button" class="purpose-btn" aria-haspopup="dialog">' + icon.target + esc(t().purpose) + '</button>' +
             '<button type="button" class="peek" aria-haspopup="dialog" aria-expanded="false" aria-controls="qv">' + icon.eye + esc(t().peek) + '</button>' +
           '</div>' +
         '</div>';
+      var pb = el.querySelector('.purpose-btn');
+      pb.addEventListener('click', function () { openPD(w, pb); });
       var th = el.querySelector('.thumb');
       if (th) th.addEventListener('click', function () { openLB(w.id, th); });
       var peek = el.querySelector('.peek');
@@ -671,6 +702,35 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       g.appendChild(el);
     });
   }
+
+  /* ---------- design purpose ---------- */
+  // A project's own `purpose` text wins; otherwise the problem, my note and the highlight tell why it was built.
+  var pd = $('pd'), pdWork = null, pdReturn = null;
+  function renderPD() {
+    var w = pdWork; if (!w) return;
+    $('pdTitle').textContent = f(w, 'name');
+    $('pdClose').setAttribute('aria-label', t().close);
+    var items = f(w, 'purpose') ? [[t().purpose, f(w, 'purpose')]]
+      : [[t().pWhy, f(w, 'pain_point')], [t().pIntent, f(w, 'my_note')], [t().pGoal, f(w, 'highlight')]];
+    $('pdBody').innerHTML = items.filter(function (x) { return x[1]; }).map(function (x, i) {
+      return '<div class="pd-item"><span class="n">' + (i + 1) + '</span><div><h4>' + esc(x[0]) + '</h4><p>' + esc(x[1]) + '</p></div></div>';
+    }).join('');
+  }
+  function openPD(w, from) {
+    if (qv.classList.contains('show')) closeQV();
+    pdWork = w; pdReturn = from || null;
+    pd.hidden = false; renderPD();
+    requestAnimationFrame(function () { pd.classList.add('show'); });
+    $('pdClose').focus();
+  }
+  function closePD() {
+    pd.classList.remove('show');
+    setTimeout(function () { if (!pd.classList.contains('show')) pd.hidden = true; }, 220);
+    if (pdReturn && document.contains(pdReturn)) pdReturn.focus();
+    pdWork = null;
+  }
+  $('pdClose').addEventListener('click', closePD);
+  pd.addEventListener('click', function (e) { if (e.target === pd) closePD(); });
 
   /* ---------- lightbox: enlarged screenshot / video ---------- */
   var lb = $('lb'), lbId = null, lbReturn = null;
@@ -844,6 +904,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       else if (e.key === 'ArrowRight') stepLB(1);
       return;
     }
+    if (pdWork && e.key === 'Escape') { closePD(); return; }
     if (e.key === 'Escape') {
       if ($('tree').classList.contains('show')) { closeTree(); $('menuBtn').focus(); }
       else if (qv.classList.contains('show')) closeQV();
@@ -859,6 +920,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     fillI18n(document);
     renderStats(); renderSkills(); renderChips(); renderTree(); renderGrid();
     if (lbId) renderLB();
+    if (pdWork) renderPD();
     document.documentElement.style.setProperty('--topbar-h', topbarH() + 'px');
   }
   $('langBtn').addEventListener('click', function () {
