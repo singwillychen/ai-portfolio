@@ -201,6 +201,24 @@ h3{margin:0;font-size:21px;line-height:1.35;font-weight:700}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(5,7,10,.7);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.show{opacity:1;pointer-events:auto}
 
+/* design purpose dialog */
+.purpose-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,color .2s}
+.purpose-btn:hover,.purpose-btn:focus-visible{border-color:var(--accent);color:var(--accent)}
+.pd{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,10,.72);opacity:0;pointer-events:none;transition:opacity .2s}
+.pd.show{opacity:1;pointer-events:auto}
+.pd-box{width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--accent);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);transform:translateY(10px) scale(.98);transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+.pd.show .pd-box{transform:none}
+.pd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.pd-head h3{font-size:20px}
+.pd-head .mono{display:block;margin-bottom:6px}
+.pd-head button{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pd-head button:hover{border-color:var(--accent);color:var(--accent)}
+.pd-body{padding:18px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.pd-item{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.pd-item .n{width:36px;height:36px;border-radius:10px;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700}
+.pd-item h4{margin:2px 0 4px;font-size:14px;color:var(--accent)}
+.pd-item p{margin:0;font-size:15px;line-height:1.75;color:var(--text-2)}
+
 /* lightbox (enlarged screenshot) */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(5,7,10,.94);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .2s}
 .lb.show{opacity:1;pointer-events:auto}
@@ -296,8 +314,8 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       <div class="ctas">
         <a href="#works" class="btn btn-accent" data-i18n="ctaWorks"></a>
         <a href="#contact" class="btn btn-ghost" data-i18n="ctaContact"></a>
-        <a href="https://www.linkedin.com/in/piyoduck/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
-        <a href="https://github.com/singwillychen" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        <a href="#" data-contact="linkedin" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="#" data-contact="github" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
       </div>
       <div class="stats" id="stats"></div>
       <p class="stats-note" data-i18n="statsNote"></p>
@@ -320,26 +338,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
 
     <section id="agents">
       <div class="sec-head"><div><div class="mono">AI PARTNERS</div><h2 style="margin-top:12px" data-i18n="agentsTitle"></h2><p class="sec-sub" data-i18n="agentsSub"></p></div></div>
-      <div class="agents">
-        <article class="agent retired">
-          <span class="badge" data-i18n="a1Badge"></span>
-          <div class="agent-top">
-            <div class="avatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3"/><path d="M22 12v3"/></svg></div>
-            <div><div class="gen" data-i18n="a1Gen"></div><h3>蝦槓 <small>Shotgun</small></h3></div>
-          </div>
-          <p data-i18n="a1Text"></p>
-          <div class="facts"><span>OpenClaw</span><span>LLM</span><span>Zeabur</span></div>
-        </article>
-        <article class="agent current">
-          <span class="badge" data-i18n="a2Badge"></span>
-          <div class="agent-top">
-            <div class="avatar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 9l3 2-3 2"/><path d="M12 13h4"/></svg></div>
-            <div><div class="gen" data-i18n="a2Gen"></div><h3>蝦寶寶 <small>Shabaobao</small></h3></div>
-          </div>
-          <p data-i18n="a2Text"></p>
-          <div class="facts"><span>Hermes Agent</span><span>LLM</span><span>Mac mini</span><span>Linux</span></div>
-        </article>
-      </div>
+      <div class="agents" id="agentList"></div>
       <p class="agents-note" data-i18n="agentsNote"></p>
     </section>
 
@@ -357,9 +356,9 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       <div class="foot-note"><span data-i18n="footCredit"></span><br>© 2026 <span data-i18n="brand"></span> · <a href="https://github.com/singwillychen/ai-portfolio" target="_blank" rel="noopener">Source</a></div>
     </div>
     <div class="ctas">
-      <a href="mailto:singwillychen@gmail.com" class="btn btn-accent" data-i18n="email"></a>
-      <a href="https://www.linkedin.com/in/piyoduck/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-      <a href="https://github.com/singwillychen" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      <a href="#" data-contact="email" class="btn btn-accent" data-i18n="email"></a>
+      <a href="#" data-contact="linkedin" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="#" data-contact="github" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
   </footer>
 </div>
@@ -380,6 +379,15 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   <div class="qv-foot"><span id="qvNote"></span><div class="qv-links" id="qvLinks"></div></div>
 </div>
 
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
+  <div class="pd-box">
+    <div class="pd-head"><div><span class="mono" data-i18n="purpose"></span><h3 id="pdTitle"></h3></div>
+      <button type="button" id="pdClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+    </div>
+    <div class="pd-body" id="pdBody"></div>
+  </div>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
   <div class="lb-bar">
     <div class="lb-cap"><b id="lbTitle"></b><span id="lbKind"></span></div>
@@ -393,86 +401,35 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   <div class="lb-foot" id="lbFoot"></div>
 </div>
 
-<script src="works.js"></script>
 <script>
-(function () {
-  var T = {
-    zh: {
-      title: '陳威廷｜AI 應用作品集', brand: '陳威廷 Willy',
-      navSkills: '技能', navWorks: '作品', navAgents: 'AI 夥伴', navAbout: '關於我', navContact: '聯絡',
-      toggleLabel: '切換為英文', eyebrow: 'AI APPLICATION PORTFOLIO · AI 應用作品集',
-      name: '陳威廷 Willy', roleTitle: 'Aster Technology 海外業務經理', roleRest: '· 用 AI 把工作流程做成產品',
-      tagA: '把生活裡的小問題，', tagB: '做成好用的 AI 工具。',
-      lede: '從現場設備作業、政府開放資料、自營電商到家庭生活，我用 Claude Code 等 AI 工具，把真實遇到的痛點做成可以實際使用的系統。每個作品都寫明它解決的問題、做法與使用的工具；點截圖可以放大，滑到「快速檢視」可以看重點。',
-      ctaWorks: '看作品', ctaContact: '合作洽詢',
-      statWorks: '件作品', statDone: '已完成或使用中', statTools: '種工具與技術', statLive: '個可公開瀏覽',
-      statsNote: '作品數、已完成或使用中的作品數、不重複工具數，以及附有公開連結的作品數。',
-      menu: '分類選單', treeTitle: '依分類瀏覽', expandAll: '全部展開', collapseAll: '全部收合',
-      skillsTitle: '技能分布', skillsSub: '依作品內容統計，不是自評',
-      toolsTitle: '最常用的工具', toolsNote: '每個工具出現在幾件作品中，依次數排序取前 12 名。',
-      catsTitle: '作品領域', catsNote: '依解決的問題分類，點一下就能篩選作品',
-      worksTitle: '作品', filterLabel: '依分類篩選',
-      count: function (n, s) { return '共 ' + n + ' 件作品 · 目前顯示 ' + s + ' 件'; },
-      all: '全部', demo: '線上試用', repo: '原始碼', video: '觀看影片',
-      peek: '快速檢視', expand: '展開', shrink: '縮小', close: '關閉', zoomIn: '放大截圖', prev: '上一張', next: '下一張',
-      real: '實際畫面', illustration: '示意畫面', vid: '範例影片', info: '作品重點',
-      noteReal: '實際畫面截圖 · 點圖可放大', noteIll: '介面示意，非實際截圖 · 點圖可放大', noteVid: '展開即可播放',
-      lbFoot: '← → 切換作品 · Esc 關閉',
-      hPain: '解決的痛點', hSol: '怎麼做', hAI: 'AI 在其中的角色', hHi: '成果', hTools: '使用與串接的工具', hNote: '我的說明',
-      cat: { ai: 'AI 代理與自動化', tools: '實用工具', ecommerce: '電商營運', learning: '學習與生活' },
-      catDesc: { ai: '讓 AI 代替人執行工作，人負責判斷', tools: '解決單一問題的小工具', ecommerce: '自營進口電商的營運數位化', learning: '給家人、學習與生活的應用' },
-      status: { '已完成': '已完成', '使用中': '使用中', 'MVP': 'MVP', '開發中': '開發中', '訓練中': '訓練中', '文件': '文件' },
-      agentsTitle: '陪我入門的 AI 夥伴', agentsSub: '開始使用 AI 技巧時，一路陪著我的兩代 agent',
-      a1Gen: '第一代 AGENT', a1Badge: '已退役',
-      a1Text: '來自 OpenClaw、接上 LLM 的第一代 agent，部署在 Zeabur 上。隨著 Zeabur 在 2026 年底下線，他的任務也告一段落。',
-      a2Gen: '第二代 AGENT', a2Badge: '服役中',
-      a2Text: '來自 Hermes Agent、接上 LLM 的第二代 agent，住在家裡的 Mac mini。原生、沒有多餘作業系統層的 Linux 環境，讓他如魚得水。',
-      agentsNote: '這兩位 agent 跟著我六個多月，幫我追蹤 AI 產業動態，也帶我學會用各種工具解決生活與工作上的小問題，省下非常多原本會浪費掉的時間。',
-      aboutTitle: '關於我',
-      about1: '我是陳威廷 Willy，目前在 Twoway Group 旗下的 Aster Technology 擔任海外業務經理（Overseas Sales Manager），負責 IoT 產品的海外銷售，主要市場是美國、越南與印尼。在這之前，我在 AI 停車設備公司工作，同時經營自己的進口運動用品電商「週末戰士」。',
-      about2: '在工作、電商和家庭生活中遇到重複出現的問題，我習慣用 AI 動手做成工具。這裡的 18 件作品，從充電車位車牌監控、經銷商報價批次更新，到給孩子練數學的網站，都是這樣來的。',
-      footTitle: '有想法？一起做點什麼。', email: '寄 Email',
-      footCredit: '作品說明由 Claude 依各專案的程式與文件整理；「我的說明」由本人撰寫。標示「示意畫面」的圖為介面示意，非實際截圖。'
-    },
-    en: {
-      title: 'Willy Chen · AI Application Portfolio', brand: 'Chen Wei-Ting, Willy',
-      navSkills: 'Skills', navWorks: 'Projects', navAgents: 'AI partners', navAbout: 'About', navContact: 'Contact',
-      toggleLabel: 'Switch to Chinese', eyebrow: 'AI APPLICATION PORTFOLIO',
-      name: 'Chen Wei-Ting, Willy', roleTitle: 'Overseas Sales Manager, Aster Technology', roleRest: '· turning workflows into AI-powered products',
-      tagA: 'Small everyday problems,', tagB: 'turned into useful AI tools.',
-      lede: 'From field equipment operations and government open data to my own e-commerce business and family life, I use AI tools like Claude Code to turn real pain points into systems people actually use. Each project spells out the problem, the approach and the tools; click a screenshot to enlarge it, or hover “Quick view” for the highlights.',
-      ctaWorks: 'See projects', ctaContact: 'Work with me',
-      statWorks: 'projects', statDone: 'completed or in use', statTools: 'tools & technologies', statLive: 'public links',
-      statsNote: 'Projects, projects completed or in use, distinct tools, and projects with a public link.',
-      menu: 'Categories', treeTitle: 'Browse by category', expandAll: 'Expand all', collapseAll: 'Collapse all',
-      skillsTitle: 'Skills at a glance', skillsSub: 'Counted from the projects, not self-rated',
-      toolsTitle: 'Most used tools', toolsNote: 'How many projects each tool appears in, top 12 by count.',
-      catsTitle: 'Project areas', catsNote: 'Grouped by the problem solved; click one to filter the projects',
-      worksTitle: 'Projects', filterLabel: 'Filter by category',
-      count: function (n, s) { return n + ' projects · showing ' + s; },
-      all: 'All', demo: 'Live demo', repo: 'Source', video: 'Watch video',
-      peek: 'Quick view', expand: 'Expand', shrink: 'Shrink', close: 'Close', zoomIn: 'Enlarge screenshot', prev: 'Previous', next: 'Next',
-      real: 'Live screenshot', illustration: 'Illustration', vid: 'Sample video', info: 'Highlights',
-      noteReal: 'Real screenshot · click to enlarge', noteIll: 'Interface illustration, not a real screenshot · click to enlarge', noteVid: 'Expand to play',
-      lbFoot: '← → switch projects · Esc to close',
-      hPain: 'PROBLEM', hSol: 'APPROACH', hAI: 'ROLE OF AI', hHi: 'RESULT', hTools: 'TOOLS & INTEGRATIONS', hNote: 'IN MY WORDS',
-      cat: { ai: 'AI agents & automation', tools: 'Tools', ecommerce: 'E-commerce operations', learning: 'Learning & life' },
-      catDesc: { ai: 'AI does the work, people make the calls', tools: 'Small tools that solve one problem well', ecommerce: 'Digitizing my import e-commerce business', learning: 'Apps for family, learning and everyday life' },
-      status: { '已完成': 'Completed', '使用中': 'In use', 'MVP': 'MVP', '開發中': 'In development', '訓練中': 'Training', '文件': 'Document' },
-      agentsTitle: 'The AI partners who got me started', agentsSub: 'Two generations of agents that stayed with me as I learned to work with AI',
-      a1Gen: 'FIRST-GENERATION AGENT', a1Badge: 'Retired',
-      a1Text: 'A first-generation agent built on OpenClaw and connected to an LLM, hosted on Zeabur. When Zeabur shut down at the end of 2026, its mission came to an end.',
-      a2Gen: 'SECOND-GENERATION AGENT', a2Badge: 'On duty',
-      a2Text: 'A second-generation agent built on Hermes Agent and connected to an LLM. It lives on a Mac mini at home, where a native Linux environment with no extra OS layer lets it thrive.',
-      agentsNote: 'These two agents have been with me for more than six months. They keep me up to date on the AI industry and taught me to solve small problems at work and at home with all kinds of tools, saving a great deal of time I used to waste.',
-      aboutTitle: 'About me',
-      about1: 'I’m Chen Wei-Ting (Willy), Overseas Sales Manager at Aster Technology, part of Twoway Group, where I sell IoT products internationally with a focus on the US, Vietnam and Indonesia. Before that I worked at an AI parking-device company, while running Weekend Warrior, my own sporting-goods import store.',
-      about2: 'Whenever a problem keeps coming back at work, in the store or at home, I build an AI tool for it. The 18 projects here, from license-plate monitoring at EV charging bays and dealer price-list updates to a math practice site for my kids, all started that way.',
-      footTitle: 'Got an idea? Let’s build something.', email: 'Send email',
-      footCredit: 'Project write-ups were drafted by Claude from each project’s code and docs; “In my words” is written by me. Images marked “Illustration” are interface sketches, not real screenshots.'
-    }
-  };
-  var CAT_ORDER = ['ai', 'tools', 'ecommerce', 'learning'];
+// `#edit` jumps straight to the content editor (Pages CMS).
+if (location.hash === '#edit') location.replace('https://app.pagescms.org/github/singwillychen/ai-portfolio/main');
+
+// All page text lives in content/site.json and the projects in content/works.json (edited through Pages CMS).
+function buildT(site) {
+  var T = { zh: {}, en: {} };
+  ['zh', 'en'].forEach(function (l) {
+    Object.keys(site.text).forEach(function (g) {
+      Object.keys(site.text[g]).forEach(function (k) {
+        var v = site.text[g][k] || {};
+        T[l][k] = v[l] || v.zh || ''; // an empty English field falls back to Chinese
+      });
+    });
+    T[l].cat = {}; T[l].catDesc = {}; T[l].status = {};
+    (site.categories || []).forEach(function (c) {
+      T[l].cat[c.key] = (c.name && (c.name[l] || c.name.zh)) || c.key;
+      T[l].catDesc[c.key] = (c.desc && (c.desc[l] || c.desc.zh)) || '';
+    });
+    (site.statuses || []).forEach(function (st) { T[l].status[st.value] = st[l] || st.zh || st.value; });
+    var tpl = T[l].count;
+    T[l].count = function (n, shown) { return String(tpl).replace('{n}', n).replace('{s}', shown); };
+  });
+  return T;
+}
+
+function start(SITE, WORKS_DATA) {
+  var T = buildT(SITE);
+  var CAT_ORDER = (SITE.categories || []).map(function (c) { return c.key; });
   var CAT_ICON = {
     ai: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>',
     tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.8-2.8z"/>',
@@ -489,7 +446,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   }
 
   // Each project's visual: its screenshot (real or illustration), or the YouTube thumbnail of its sample video.
-  var works = (window.WORKS || []).slice().sort(function (a, b) { return a.order - b.order; }).map(function (w) {
+  var works = (WORKS_DATA || []).slice().sort(function (a, b) { return a.order - b.order; }).map(function (w) {
     var links = (w.links || []).filter(function (l) { return /^https:\/\//.test(l.url); });
     var snap = null;
     if (w.shot) snap = { type: 'img', src: w.shot, kind: w.shot_kind === 'real' ? 'real' : 'illustration' };
@@ -519,6 +476,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B33D" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     playSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     zoom: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
+    target: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
     eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
     caret: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
   };
@@ -604,6 +562,32 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     if ($('tree').classList.contains('show') && !$('tree').contains(e.target) && !$('menuBtn').contains(e.target)) closeTree();
   });
 
+  /* ---------- AI partners and contact links (from content/site.json) ---------- */
+  var AGENT_ICON = {
+    current: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 9l3 2-3 2"/><path d="M12 13h4"/></svg>',
+    retired: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M2 12v3"/><path d="M22 12v3"/></svg>'
+  };
+  function pickL(o) { return o ? (o[state.lang] || o.zh || '') : ''; }
+  function renderAgents() {
+    $('agentList').innerHTML = (SITE.agents || []).map(function (a) {
+      var cls = a.current ? 'current' : 'retired';
+      return '<article class="agent ' + cls + '"><span class="badge">' + esc(pickL(a.badge)) + '</span>' +
+        '<div class="agent-top"><div class="avatar">' + AGENT_ICON[cls] + '</div>' +
+        '<div><div class="gen">' + esc(pickL(a.generation)) + '</div><h3>' + esc(a.name) + ' <small>' + esc(a.name_en || '') + '</small></h3></div></div>' +
+        '<p>' + esc(pickL(a.text)) + '</p>' +
+        '<div class="facts">' + (a.tags || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></article>';
+    }).join('');
+  }
+  function renderContact() {
+    var c = SITE.contact || {};
+    document.querySelectorAll('[data-contact]').forEach(function (a) {
+      var k = a.getAttribute('data-contact'), v = c[k];
+      if (!v) { a.hidden = true; return; }
+      a.hidden = false;
+      a.href = k === 'email' ? 'mailto:' + v : (/^https:\/\//.test(v) ? v : '#');
+    });
+  }
+
   /* ---------- sections ---------- */
   function renderStats() {
     var tools = {}; works.forEach(function (w) { (w.tools || []).forEach(function (x) { tools[x] = 1; }); });
@@ -657,9 +641,12 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
           '<h3>' + esc(f(w, 'name')) + '</h3><p class="desc">' + esc(f(w, 'summary')) + '</p>' +
           (f(w, 'highlight') ? '<p class="hl">' + esc(f(w, 'highlight')) + '</p>' : '') +
           '<div class="actions">' + w.links.map(linkHtml).join('') +
+            '<button type="button" class="purpose-btn" aria-haspopup="dialog">' + icon.target + esc(t().purpose) + '</button>' +
             '<button type="button" class="peek" aria-haspopup="dialog" aria-expanded="false" aria-controls="qv">' + icon.eye + esc(t().peek) + '</button>' +
           '</div>' +
         '</div>';
+      var pb = el.querySelector('.purpose-btn');
+      pb.addEventListener('click', function () { openPD(w, pb); });
       var th = el.querySelector('.thumb');
       if (th) th.addEventListener('click', function () { openLB(w.id, th); });
       var peek = el.querySelector('.peek');
@@ -671,6 +658,35 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       g.appendChild(el);
     });
   }
+
+  /* ---------- design purpose ---------- */
+  // A project's own `purpose` text wins; otherwise the problem, my note and the highlight tell why it was built.
+  var pd = $('pd'), pdWork = null, pdReturn = null;
+  function renderPD() {
+    var w = pdWork; if (!w) return;
+    $('pdTitle').textContent = f(w, 'name');
+    $('pdClose').setAttribute('aria-label', t().close);
+    var items = f(w, 'purpose') ? [[t().purpose, f(w, 'purpose')]]
+      : [[t().pWhy, f(w, 'pain_point')], [t().pIntent, f(w, 'my_note')], [t().pGoal, f(w, 'highlight')]];
+    $('pdBody').innerHTML = items.filter(function (x) { return x[1]; }).map(function (x, i) {
+      return '<div class="pd-item"><span class="n">' + (i + 1) + '</span><div><h4>' + esc(x[0]) + '</h4><p>' + esc(x[1]) + '</p></div></div>';
+    }).join('');
+  }
+  function openPD(w, from) {
+    if (qv.classList.contains('show')) closeQV();
+    pdWork = w; pdReturn = from || null;
+    pd.hidden = false; renderPD();
+    requestAnimationFrame(function () { pd.classList.add('show'); });
+    $('pdClose').focus();
+  }
+  function closePD() {
+    pd.classList.remove('show');
+    setTimeout(function () { if (!pd.classList.contains('show')) pd.hidden = true; }, 220);
+    if (pdReturn && document.contains(pdReturn)) pdReturn.focus();
+    pdWork = null;
+  }
+  $('pdClose').addEventListener('click', closePD);
+  pd.addEventListener('click', function (e) { if (e.target === pd) closePD(); });
 
   /* ---------- lightbox: enlarged screenshot / video ---------- */
   var lb = $('lb'), lbId = null, lbReturn = null;
@@ -844,6 +860,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       else if (e.key === 'ArrowRight') stepLB(1);
       return;
     }
+    if (pdWork && e.key === 'Escape') { closePD(); return; }
     if (e.key === 'Escape') {
       if ($('tree').classList.contains('show')) { closeTree(); $('menuBtn').focus(); }
       else if (qv.classList.contains('show')) closeQV();
@@ -857,8 +874,9 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     document.title = t().title;
     $('langBtn').setAttribute('aria-label', t().toggleLabel);
     fillI18n(document);
-    renderStats(); renderSkills(); renderChips(); renderTree(); renderGrid();
+    renderStats(); renderSkills(); renderChips(); renderTree(); renderGrid(); renderAgents(); renderContact();
     if (lbId) renderLB();
+    if (pdWork) renderPD();
     document.documentElement.style.setProperty('--topbar-h', topbarH() + 'px');
   }
   $('langBtn').addEventListener('click', function () {
@@ -874,7 +892,17 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   window.addEventListener('resize', function () { document.documentElement.style.setProperty('--topbar-h', topbarH() + 'px'); });
 
   renderAll();
-})();
+}
+
+Promise.all([
+  fetch('content/site.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('content/works.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+]).then(function (d) { start(d[0], d[1]); }).catch(function () {
+  var p = document.createElement('p');
+  p.style.cssText = 'padding:48px 0;color:#9AA3AF';
+  p.textContent = '內容載入失敗，請重新整理頁面。 Content failed to load, please refresh.';
+  document.getElementById('main').prepend(p);
+});
 </script>
 </body>
 </html>
