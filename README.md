@@ -9,8 +9,8 @@ Live: https://singwillychen.github.io/ai-portfolio/
 ## 修改網站內容（後台）
 
 - 後台：<https://app.pagescms.org/github/singwillychen/ai-portfolio/main>（網站網址加 `#edit` 也會直接跳過去：<https://singwillychen.github.io/ai-portfolio/#edit>）
-- 「作品」：新增、刪除、排序作品，改名稱、說明、截圖、連結、設計目的
-- 「網站文字」：每個區塊與按鈕的中英文字、AI 夥伴、分類與狀態名稱、聯絡方式
+- 「作品」：新增、刪除、排序作品，改名稱、說明、截圖、連結、設計目的；勾選「放進精選成果」並填大字結果與一句話結果，就會出現在首頁「精選成果」
+- 「網站文字」：每個區塊與按鈕的中英文字、一句話主張、我的身份（勾選的會顯示在名字下方）、AI 夥伴、分類與狀態名稱、聯絡方式
 - 按 Save 後約 1～2 分鐘網站更新；每次儲存都是一個 commit，可在 GitHub 歷史還原
 - 第一次使用：用 GitHub 登入 Pages CMS，安裝 GitHub App 時只勾選 `ai-portfolio`
 
