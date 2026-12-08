@@ -99,7 +99,12 @@
       "Docker",
       "QNAP NAS",
       "Claude Code"
-    ]
+    ],
+    "featured": true,
+    "metric": "438 格／天",
+    "metric_en": "438 cells/day",
+    "outcome": "每天自動填好 438 格紀錄，現場人員不必再每 10 分鐘盯一次網頁。",
+    "outcome_en": "Fills 438 log cells a day automatically, so staff no longer check a web page every 10 minutes."
   },
   {
     "id": "jobsearch",
@@ -164,7 +169,12 @@
         "type": "repo",
         "url": "https://github.com/singwillychen/hjchen-auction-valuation"
       }
-    ]
+    ],
+    "featured": true,
+    "metric": "3,578 筆",
+    "metric_en": "3,578 records",
+    "outcome": "用 3,578 筆真實拍賣成交紀錄，訓練汽車與機車兩套估價模型。",
+    "outcome_en": "Two pricing models, for cars and scooters, trained on 3,578 real auction sales."
   },
   {
     "id": "vlog",
@@ -198,7 +208,12 @@
         "type": "video",
         "url": "https://youtu.be/-zroi4B9zMM"
       }
-    ]
+    ],
+    "featured": true,
+    "metric": "1 週 → 20 分鐘",
+    "metric_en": "1 week → 20 min",
+    "outcome": "剪一支家庭遊記，從熬夜一週縮短到約 20 分鐘寫 prompt。",
+    "outcome_en": "Editing a family trip video went from a week of late nights to about 20 minutes of prompting."
   },
   {
     "id": "voicesprite",
@@ -241,7 +256,12 @@
         "type": "repo",
         "url": "https://github.com/singwillychen/voicesprite"
       }
-    ]
+    ],
+    "featured": true,
+    "metric": "1 個下午",
+    "metric_en": "1 afternoon",
+    "outcome": "一個下午做出可線上試用的聲線網站，支援 3 種語音引擎。",
+    "outcome_en": "A voice studio site with 3 voice engines, built in one afternoon and playable online."
   },
   {
     "id": "foms",
@@ -461,7 +481,12 @@
       "Excel",
       "Python",
       "Google Sheets"
-    ]
+    ],
+    "featured": true,
+    "metric": "8 家品牌",
+    "metric_en": "8 brands",
+    "outcome": "8 家原廠價格表一次整理成可上架的檔案，每季重跑一次就好。",
+    "outcome_en": "Price lists from 8 brands become one ready-to-import file in a single pass, rerun once a quarter."
   },
   {
     "id": "ipas",
@@ -502,7 +527,12 @@
         "type": "repo",
         "url": "https://github.com/singwillychen/ipas-exam-sim"
       }
-    ]
+    ],
+    "featured": true,
+    "metric": "195 題",
+    "metric_en": "195 questions",
+    "outcome": "195 題題庫、逐選項解析與伺服器端批改，已上線可試用。",
+    "outcome_en": "A live exam simulator with 195 questions, per-option explanations and server-side grading."
   },
   {
     "id": "mathcastle",

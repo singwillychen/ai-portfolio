@@ -42,6 +42,11 @@ content:
       - { name: my_note_en, label: "我的說明（English）", type: text }
       - { name: purpose, label: "設計目的（中文；留空就用痛點、我的說明、成果重點）", type: text }
       - { name: purpose_en, label: "設計目的（English）", type: text }
+      - { name: featured, label: "放進「精選成果」", type: boolean }
+      - { name: metric, label: "精選成果：大字結果（中文，例如 438 格／天）", type: string }
+      - { name: metric_en, label: "精選成果：大字結果（English）", type: string }
+      - { name: outcome, label: "精選成果：一句話結果（中文）", type: text }
+      - { name: outcome_en, label: "精選成果：一句話結果（English）", type: text }
       - { name: shot, label: 首頁截圖, type: image }
       - { name: shot_kind, label: 截圖類型, type: select, options: { values: [{ value: real, label: 實際畫面 }, { value: illustration, label: 示意畫面 }] } }
       - { name: tools, label: 使用工具, type: string, list: true }
@@ -80,14 +85,15 @@ content:
               - { name: collapseAll, label: "「全部收合」", component: bi }
               - { name: all, label: "分類列「全部」", component: bi }
               - { name: filterLabel, label: "分類列說明（螢幕閱讀器）", component: bi }
+              - { name: navIdentities, label: "導覽：身份", component: bi }
+              - { name: navOutcomes, label: "導覽：成果", component: bi }
           - name: hero
             label: "首頁開頭"
             type: object
             fields:
               - { name: eyebrow, label: "首頁小標", component: bi }
               - { name: name, label: "首頁大標（名字）", component: bi }
-              - { name: roleTitle, label: "職稱（琥珀色）", component: bi }
-              - { name: roleRest, label: "職稱後面的說明", component: bi }
+              - { name: thesis, label: "一句話主張（左側琥珀線）", component: bitext }
               - { name: tagA, label: "標語第一行", component: bi }
               - { name: tagB, label: "標語第二行", component: bi }
               - { name: lede, label: "首頁介紹段落", component: bitext }
@@ -163,6 +169,34 @@ content:
               - { name: footTitle, label: "頁尾標題", component: bi }
               - { name: email, label: "頁尾按鈕：寄 Email", component: bi }
               - { name: footCredit, label: "頁尾說明", component: bitext }
+          - name: identity
+            label: "我的身份（標題）"
+            type: object
+            fields:
+              - { name: identitiesTitle, label: "我的身份 標題", component: bi }
+              - { name: identitiesSub, label: "我的身份 副標", component: bitext }
+          - name: featured
+            label: "精選成果（標題）"
+            type: object
+            fields:
+              - { name: featuredTitle, label: "精選成果 標題", component: bi }
+              - { name: featuredSub, label: "精選成果 副標", component: bitext }
+              - { name: featuredCta, label: "精選成果卡片按鈕文字", component: bi }
+      - name: identities
+        label: 我的身份
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 身份名稱, component: bi }
+          - { name: hero, label: 顯示在首頁名字下方, type: boolean }
+          - { name: desc, label: 說明, component: bitext }
+          - name: tags
+            label: 標籤
+            type: object
+            list: true
+            fields:
+              - { name: zh, label: 中文, type: string }
+              - { name: en, label: English, type: string }
       - name: agents
         label: AI 夥伴
         type: object

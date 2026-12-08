@@ -56,24 +56,28 @@
       "filterLabel": {
         "zh": "依分類篩選",
         "en": "Filter by category"
+      },
+      "navIdentities": {
+        "zh": "身份",
+        "en": "Roles"
+      },
+      "navOutcomes": {
+        "zh": "成果",
+        "en": "Outcomes"
       }
     },
     "hero": {
       "eyebrow": {
-        "zh": "AI APPLICATION PORTFOLIO · AI 應用作品集",
-        "en": "AI APPLICATION PORTFOLIO"
+        "zh": "IoT × E-COMMERCE × AI TOOLS",
+        "en": "IoT × E-COMMERCE × AI TOOLS"
       },
       "name": {
         "zh": "陳威廷 Willy",
         "en": "Chen Wei-Ting, Willy"
       },
-      "roleTitle": {
-        "zh": "Aster Technology 海外業務經理",
-        "en": "Overseas Sales Manager, Aster Technology"
-      },
-      "roleRest": {
-        "zh": "· 用 AI 把工作流程做成產品",
-        "en": "· turning workflows into AI-powered products"
+      "thesis": {
+        "zh": "在 IoT 海外業務、自營電商與 AI 工具之間，把重複出現的問題做成能用的系統。",
+        "en": "Where IoT sales abroad, my own e-commerce business and AI tools meet, I turn recurring problems into systems that work."
       },
       "tagA": {
         "zh": "把生活裡的小問題，",
@@ -305,8 +309,159 @@
         "zh": "作品說明由 Claude 依各專案的程式與文件整理；「我的說明」由本人撰寫。標示「示意畫面」的圖為介面示意，非實際截圖。",
         "en": "Project write-ups were drafted by Claude from each project’s code and docs; “In my words” is written by me. Images marked “Illustration” are interface sketches, not real screenshots."
       }
+    },
+    "identity": {
+      "identitiesTitle": {
+        "zh": "我的身份",
+        "en": "Roles & practice"
+      },
+      "identitiesSub": {
+        "zh": "幾個角色彼此串在一起：業務現場看到問題，電商與 AI 把它變成工具。",
+        "en": "These roles feed each other: sales and field work surface the problems, e-commerce and AI turn them into tools."
+      }
+    },
+    "featured": {
+      "featuredTitle": {
+        "zh": "精選成果",
+        "en": "Selected outcomes"
+      },
+      "featuredSub": {
+        "zh": "先看結果：這幾件作品實際省下了什麼、做到了什麼。",
+        "en": "Results first: what these projects actually saved or achieved."
+      },
+      "featuredCta": {
+        "zh": "看這件作品",
+        "en": "See the project"
+      }
     }
   },
+  "identities": [
+    {
+      "title": {
+        "zh": "海外業務經理",
+        "en": "Overseas Sales Manager"
+      },
+      "hero": true,
+      "desc": {
+        "zh": "在 Twoway Group 旗下的 Aster Technology 負責 IoT 產品的海外銷售，經營美國、越南與印尼市場。",
+        "en": "Sells IoT products internationally for Aster Technology, part of Twoway Group, covering the US, Vietnam and Indonesia."
+      },
+      "tags": [
+        {
+          "zh": "IoT 產品",
+          "en": "IoT products"
+        },
+        {
+          "zh": "美國・越南・印尼",
+          "en": "US · Vietnam · Indonesia"
+        },
+        {
+          "zh": "B2B 業務",
+          "en": "B2B sales"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "電商創業者",
+        "en": "E-commerce founder"
+      },
+      "hero": true,
+      "desc": {
+        "zh": "經營 9 年的進口運動與戶外用品電商「週末戰士」，從選品、定價、報價到出貨一手包辦。",
+        "en": "Has run Weekend Warrior, an imported sports and outdoor gear store, for 9 years, from sourcing and pricing to quotes and shipping."
+      },
+      "tags": [
+        {
+          "zh": "進口選品",
+          "en": "Import sourcing"
+        },
+        {
+          "zh": "定價與報價",
+          "en": "Pricing & quotes"
+        },
+        {
+          "zh": "電商營運",
+          "en": "Store operations"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "AI 工具開發者",
+        "en": "AI tool builder"
+      },
+      "hero": true,
+      "desc": {
+        "zh": "用 Claude Code 等 AI 工具，把工作和生活中重複出現的問題做成可以實際使用的系統。",
+        "en": "Uses Claude Code and other AI tools to turn recurring problems at work and at home into systems people actually use."
+      },
+      "tags": [
+        {
+          "zh": "Claude Code",
+          "en": "Claude Code"
+        },
+        {
+          "zh": "流程自動化",
+          "en": "Automation"
+        },
+        {
+          "zh": "快速原型",
+          "en": "Rapid prototyping"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "現場營運背景",
+        "en": "Field operations background"
+      },
+      "hero": false,
+      "desc": {
+        "zh": "曾在 AI 停車設備公司跑外勤，熟悉設備部署、保養與料件管理；FOMS 與 EV2 都來自現場的真實需求。",
+        "en": "Worked in the field at an AI parking-device company, handling deployment, maintenance and parts; FOMS and EV2 both came from real needs on site."
+      },
+      "tags": [
+        {
+          "zh": "現場作業",
+          "en": "Field work"
+        },
+        {
+          "zh": "設備部署",
+          "en": "Deployment"
+        },
+        {
+          "zh": "流程改善",
+          "en": "Process improvement"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "持續學習者",
+        "en": "Lifelong learner"
+      },
+      "hero": false,
+      "desc": {
+        "zh": "正在準備 iPAS AI 應用規劃師與 PMP，也把讀書需求做成自己的模擬考系統。",
+        "en": "Preparing for the iPAS AI Application Planner and PMP exams, and building practice-exam tools along the way."
+      },
+      "tags": [
+        {
+          "zh": "iPAS",
+          "en": "iPAS"
+        },
+        {
+          "zh": "PMP",
+          "en": "PMP"
+        },
+        {
+          "zh": "邊學邊做",
+          "en": "Learning by building"
+        }
+      ]
+    }
+  ],
   "categories": [
     {
       "key": "ai",
